@@ -1,0 +1,68 @@
+flutter create mood_tracker
+cd mood_tracker
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^2.0.0
+  cloud_firestore: ^3.1.0
+import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart'; // Ajoute les options Firebase
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Mood Tracker',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: MoodTracker(),
+    );
+  }
+}
+
+class MoodTracker extends StatefulWidget {
+  @override
+  _MoodTrackerState createState() => _MoodTrackerState();
+}
+
+class _MoodTrackerState extends State<MoodTracker> {
+  final List<String> _moods = ["Happy", "Sad", "Anxious", "Relaxed"];
+  String? _selectedMood;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Mood Tracker')),
+      body: Column(
+        children: [
+          DropdownButton<String>(
+            value: _selectedMood,
+            hint: Text("Select your mood"),
+            items: _moods.map((mood) {
+              return DropdownMenuItem(value: mood, child: Text(mood));
+            }).toList(),
+            onChanged: (value) {
+              setState(() {
+                _selectedMood = value;
+              });
+            },
+          ),
+          ElevatedButton(
+            onPressed: () {
+              // Log mood to Firebase
+              // This is where you would add to Firestore
+            },
+            child: Text("Log Mood"),
+          ),
+        ],
+      ),
+    );
+  }
+}
+flutter run
